@@ -27,11 +27,11 @@ type Props = {
  * A food or place picture. Until real photos are dropped into /public/fotos,
  * it draws a warm tile with a line drawing so the demo never shows grey boxes.
  */
-export function Photo({ kind, label, tone = "warm", src, alt = "", className = "", glyph = 44 }: Props) {
+export function Photo({ kind, label, tone = "warm", src, alt, className = "", glyph = 44 }: Props) {
   if (src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
-      <img src={`${basePath}/fotos/${src}`} alt={alt} loading="lazy" className={`object-cover ${className}`} />
+      <img src={`${basePath}/fotos/${src}`} alt={alt ?? label ?? ""} loading="lazy" className={`object-cover ${className}`} />
     );
   }
   return (

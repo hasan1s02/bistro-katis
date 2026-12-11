@@ -5,6 +5,7 @@ import { site } from "@/data/site";
 import { useLang } from "@/lib/i18n";
 import { IconChevron, IconStar } from "@/components/icons";
 import { Photo } from "@/components/photo";
+import { photoFor } from "@/data/photos";
 
 const h2 = "text-[22px] font-extrabold leading-tight tracking-[-0.02em]";
 
@@ -21,7 +22,14 @@ export function AboutView() {
     <>
       <section className="px-3 pt-3">
         <div className="relative h-[360px] overflow-hidden rounded-3xl">
-          <Photo kind="room" tone="brick" label={t.photoLabels.brick} glyph={80} className="absolute inset-0 items-start pt-20" />
+          <Photo
+            kind="room"
+            tone="brick"
+            src={photoFor("room")}
+            label={t.photoLabels.brick}
+            glyph={80}
+            className={photoFor("room") ? "absolute inset-0 size-full" : "absolute inset-0 items-start pt-20"}
+          />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[220px] bg-gradient-to-b from-black/0 to-black/75" />
           <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-white">
             <p className="text-[13px] font-bold text-[#FFD9D5]">{t.navAbout}</p>
@@ -50,9 +58,9 @@ export function AboutView() {
         <h2 className={h2}>{t.inside}</h2>
         <p className="mt-1.5 text-[15px] leading-[1.55] text-muted">{t.insideText}</p>
         <div className="mt-3.5 grid grid-cols-2 gap-2">
-          <Photo kind="room" tone="brick" label={t.photoLabels.room} glyph={56} className="col-span-2 h-[230px] w-full rounded-[18px]" />
-          <Photo kind="room" tone="sand" label={t.photoLabels.tables} className="h-[170px] w-full rounded-[18px]" />
-          <Photo kind="deco" tone="warm" label={t.photoLabels.deco} className="h-[170px] w-full rounded-[18px]" />
+          <Photo kind="room" tone="brick" src={photoFor("room-2")} label={t.photoLabels.room} glyph={56} className="col-span-2 h-[230px] w-full rounded-[18px]" />
+          <Photo kind="room" tone="sand" src={photoFor("tables")} label={t.photoLabels.tables} className="h-[170px] w-full rounded-[18px]" />
+          <Photo kind="deco" tone="warm" src={photoFor("deco")} label={t.photoLabels.deco} className="h-[170px] w-full rounded-[18px]" />
         </div>
       </section>
 
@@ -60,8 +68,8 @@ export function AboutView() {
         <h2 className={h2}>{t.outside}</h2>
         <p className="mt-1.5 text-[15px] leading-[1.55] text-muted">{t.outsideText}</p>
         <div className="mt-3.5 grid grid-cols-2 gap-2">
-          <Photo kind="terrace" tone="green" label={t.photoLabels.terrace} className="h-[200px] w-full rounded-[18px]" />
-          <Photo kind="deco" tone="green" label={t.photoLabels.flowers} className="h-[200px] w-full rounded-[18px]" />
+          <Photo kind="terrace" tone="green" src={photoFor("terrace")} label={t.photoLabels.terrace} className="h-[200px] w-full rounded-[18px]" />
+          <Photo kind="deco" tone="green" src={photoFor("flowers")} label={t.photoLabels.flowers} className="h-[200px] w-full rounded-[18px]" />
         </div>
       </section>
 

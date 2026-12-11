@@ -28,7 +28,7 @@ export function LegalView({ title, sections }: { title: string; sections: LegalS
         {sections.map((s) => (
           <section key={s.heading}>
             <h2 className="text-[17px] font-extrabold leading-snug">{s.heading}</h2>
-            <p className="mt-1.5 text-[15px] leading-[1.65] text-body">{s.body}</p>
+            <div className="mt-1.5 text-[15px] leading-[1.65] text-body">{s.body}</div>
           </section>
         ))}
       </div>

@@ -5,6 +5,7 @@ import { useOpenStatus } from "@/lib/hours";
 import { useLang } from "@/lib/i18n";
 import { IconBag, IconChat, IconPhone, IconPin, IconSun } from "@/components/icons";
 import { Photo } from "@/components/photo";
+import { photoFor } from "@/data/photos";
 import { StatusPill } from "@/components/status";
 import { MapPlaceholder } from "./home";
 
@@ -107,7 +108,7 @@ export function VisitView() {
 
       <section className="px-4 pt-9">
         <div className="rounded-3xl bg-surface px-3 pb-[18px] pt-3">
-          <Photo kind="terrace" tone="green" label={t.photoLabels.terrace} glyph={56} className="aspect-video w-full rounded-2xl" />
+          <Photo kind="terrace" tone="green" src={photoFor("terrace-2") ?? photoFor("terrace")} label={t.photoLabels.terrace} glyph={56} className="aspect-video w-full rounded-2xl" />
           <div className="flex items-start gap-3 px-2 pt-4">
             <IconSun className="mt-0.5 shrink-0 text-brand" />
             <div>

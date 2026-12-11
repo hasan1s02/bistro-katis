@@ -30,7 +30,7 @@ npm run dev
 
 - `src/data/site.ts`: Telefonnummer, WhatsApp, Öffnungszeiten
 - `src/data/menu.ts`: komplette Karte, Preise, Halal-/Allergen-Angaben
-- Fotos: Dateien nach `public/fotos/` legen und beim Gericht `photo: "name.jpg"` eintragen
+- Fotos: Beispielbilder von Wikimedia Commons (Nachweis im Impressum). Eigene Fotos mit gleichem Dateinamen nach `public/fotos/` legen (z. B. `doener-box.jpg`, `hero.jpg`) und `src/data/photo-credits.json` anpassen
 - Logo (`src/components/shell.tsx`), Inhaber-Geschichte und echte Google-Bewertungen (`src/lib/i18n.tsx`)
 - Impressum und Datenschutz (`src/app/impressum`, `src/app/datenschutz`) rechtlich prüfen lassen
 - `robots: { index: false }` in `src/app/layout.tsx` entfernen, damit Google die Seite findet

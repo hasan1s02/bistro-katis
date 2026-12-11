@@ -8,6 +8,7 @@ import { useOpenStatus } from "@/lib/hours";
 import { useDishSheet } from "@/components/dish-sheet";
 import { IconBag, IconCalendar, IconChevron, IconClock, IconPhone, IconPin, IconStar } from "@/components/icons";
 import { Photo, type Tone } from "@/components/photo";
+import { photoFor } from "@/data/photos";
 import { StatusPill } from "@/components/status";
 
 const h2 = "text-[22px] font-extrabold leading-tight tracking-[-0.02em]";
@@ -22,11 +23,11 @@ export function HomeView() {
     .map((id) => findDish(id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
-  const tiles: { id: string; tone: Tone }[] = [
-    { id: "doener", tone: "warm" },
-    { id: "nudeln", tone: "sand" },
-    { id: "pide", tone: "brick" },
-    { id: "vorspeisen", tone: "green" },
+  const tiles: { id: string; tone: Tone; photo: string }[] = [
+    { id: "doener", tone: "warm", photo: "doener-teller" },
+    { id: "nudeln", tone: "sand", photo: "nudeln-gemuese" },
+    { id: "pide", tone: "brick", photo: "lahmacun" },
+    { id: "vorspeisen", tone: "green", photo: "fruehlingsrollen" },
   ];
 
   return (
@@ -34,7 +35,14 @@ export function HomeView() {
       {/* Hero */}
       <section className="px-3 pt-3">
         <div className="relative h-[520px] overflow-hidden rounded-3xl">
-          <Photo kind="doner" tone="brick" label={t.photoLabels.hero} glyph={96} className="absolute inset-0 items-start pt-28" />
+          <Photo
+            kind="doner"
+            tone="brick"
+            src={photoFor("hero")}
+            label={t.photoLabels.hero}
+            glyph={96}
+            className={photoFor("hero") ? "absolute inset-0 size-full" : "absolute inset-0 items-start pt-28"}
+          />
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-[300px] bg-gradient-to-b from-black/0 to-black/80" />
           <div className="absolute left-4 top-4">
             <StatusPill variant="white" />
@@ -133,11 +141,11 @@ export function HomeView() {
       <section className="px-4 pt-9">
         <h2 className={h2}>{t.whatTitle}</h2>
         <div className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-4">
-          {tiles.map(({ id, tone }) => {
+          {tiles.map(({ id, tone, photo }) => {
             const c = categories.find((x) => x.id === id)!;
             return (
               <Link key={id} href={`/speisekarte/#${id}`} className="press text-ink no-underline">
-                <Photo kind={c.icon} tone={tone} glyph={40} className="h-28 w-full rounded-2xl" />
+                <Photo kind={c.icon} tone={tone} src={photoFor(photo)} glyph={40} className="h-28 w-full rounded-2xl" />
                 <div className="mt-2 text-[15px] font-bold">{pick(c.name)}</div>
               </Link>
             );
@@ -155,7 +163,7 @@ export function HomeView() {
       {/* About teaser */}
       <section className="px-4 pt-9">
         <div className="rounded-3xl bg-surface px-3 pb-5 pt-3">
-          <Photo kind="room" tone="brick" label={t.photoLabels.brick} glyph={56} className="aspect-[16/10] w-full rounded-2xl" />
+          <Photo kind="room" tone="brick" src={photoFor("room")} label={t.photoLabels.brick} glyph={56} className="aspect-[16/10] w-full rounded-2xl" />
           <div className="px-2 pt-[18px]">
             <p className="text-[13px] font-bold text-brand">{t.aboutKicker}</p>
             <h2 className="mt-1.5 text-2xl font-extrabold leading-tight tracking-[-0.02em]">{t.aboutTeaserTitle}</h2>
@@ -172,9 +180,9 @@ export function HomeView() {
       <section className="pt-9">
         <h2 className={`${h2} mx-4`}>{t.insideOutside}</h2>
         <div className="no-scrollbar mt-3 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1">
-          <Photo kind="room" tone="brick" label={t.photoLabels.room} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
-          <Photo kind="terrace" tone="green" label={t.photoLabels.terrace} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
-          <Photo kind="deco" tone="sand" label={t.photoLabels.deco} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
+          <Photo kind="room" tone="brick" src={photoFor("tables")} label={t.photoLabels.room} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
+          <Photo kind="terrace" tone="green" src={photoFor("terrace")} label={t.photoLabels.terrace} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
+          <Photo kind="deco" tone="sand" src={photoFor("deco")} label={t.photoLabels.deco} glyph={52} className="h-[210px] w-[280px] shrink-0 snap-start rounded-[18px]" />
         </div>
       </section>
 

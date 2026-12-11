@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { photoCredits } from "@/data/photos";
 import { LegalView } from "@/views/legal";
 
 export const metadata: Metadata = { title: "Impressum" };
@@ -50,7 +51,28 @@ export default function Page() {
           heading: "Verbraucherstreitbeilegung",
           body: "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
         },
-        { heading: "Bildnachweis", body: "Fotos: [Quelle bzw. Fotograf angeben]" },
+        {
+          heading: "Bildnachweis",
+          body: (
+            <>
+              <p>
+                Die Fotos sind Beispielbilder von Wikimedia Commons und werden durch eigene Fotos des Restaurants ersetzt.
+              </p>
+              <ul className="mt-2 flex flex-col gap-1.5 text-[13px] leading-snug text-muted">
+                {photoCredits
+                  .filter((c, i, all) => all.findIndex((x) => x.source === c.source) === i)
+                  .map((c) => (
+                  <li key={c.file}>
+                    <a href={c.source} target="_blank" rel="noopener noreferrer">
+                      {c.title}
+                    </a>{" "}
+                    · {c.author} · {c.license}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ),
+        },
       ]}
     />
   );

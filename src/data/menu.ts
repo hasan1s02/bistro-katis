@@ -1,4 +1,6 @@
 // Demo menu: a realistic selection of the restaurant's ~180 items.
+import { photoFor } from "./photos";
+
 // PLATZHALTER: prices, halal/allergen marks and photos must be checked with the owner.
 
 export type Lang = "de" | "en" | "tr";
@@ -400,6 +402,9 @@ export const drinksCategory = {
 };
 
 export const allDishes: Dish[] = categories.flatMap((c) => c.dishes);
+
+// Attach a photo to every dish that has one in /public/fotos.
+for (const dish of allDishes) dish.photo ??= photoFor(dish.id);
 
 export function findDish(id: string): { dish: Dish; category: Category } | undefined {
   for (const category of categories) {
