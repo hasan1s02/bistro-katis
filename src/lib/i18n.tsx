@@ -125,6 +125,7 @@ const de = {
     flowers: "Blumen",
     map: "Karte",
   },
+  slideshow: { region: "Eindrücke aus dem Bistro", slide: "Bild {n} von {total}", pause: "Bilder anhalten", play: "Bilder abspielen" },
   weekdays: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
   tags: { vegan: "Vegan", vegetarisch: "Vegetarisch", scharf: "Scharf", halal: "Halal" },
 };
@@ -253,6 +254,7 @@ const en: Dict = {
     flowers: "Flowers",
     map: "Map",
   },
+  slideshow: { region: "A look inside the bistro", slide: "Photo {n} of {total}", pause: "Pause photos", play: "Play photos" },
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
   tags: { vegan: "Vegan", vegetarisch: "Vegetarian", scharf: "Spicy", halal: "Halal" },
 };
@@ -379,6 +381,7 @@ const tr: Dict = {
     flowers: "Çiçekler",
     map: "Harita",
   },
+  slideshow: { region: "Bistrodan kareler", slide: "Fotoğraf {n} / {total}", pause: "Fotoğrafları durdur", play: "Fotoğrafları oynat" },
   weekdays: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
   tags: { vegan: "Vegan", vegetarisch: "Vejetaryen", scharf: "Acılı", halal: "Helal" },
 };

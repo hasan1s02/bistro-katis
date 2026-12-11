@@ -10,6 +10,7 @@ import { IconBag, IconCalendar, IconChevron, IconClock, IconPhone, IconPin, Icon
 import { Photo, type Tone } from "@/components/photo";
 import { photoFor } from "@/data/photos";
 import { StatusPill } from "@/components/status";
+import { HeroCarousel } from "@/components/hero-carousel";
 
 const h2 = "text-[22px] font-extrabold leading-tight tracking-[-0.02em]";
 
@@ -23,6 +24,13 @@ export function HomeView() {
     .map((id) => findDish(id))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
+  const heroSlides = [
+    { src: photoFor("room"), label: t.photoLabels.room },
+    { src: photoFor("terrace"), label: t.photoLabels.terrace },
+    { src: photoFor("tables"), label: t.photoLabels.tables },
+    { src: photoFor("terrace-2"), label: t.photoLabels.flowers },
+  ];
+
   const tiles: { id: string; tone: Tone; photo: string }[] = [
     { id: "doener", tone: "warm", photo: "doener-teller" },
     { id: "nudeln", tone: "sand", photo: "nudeln-gemuese" },
@@ -32,32 +40,25 @@ export function HomeView() {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero: venue photos, swipeable */}
       <section className="px-3 pt-3">
-        <div className="relative h-[520px] overflow-hidden rounded-3xl">
-          <Photo
-            kind="doner"
-            tone="brick"
-            src={photoFor("hero")}
-            label={t.photoLabels.hero}
-            glyph={96}
-            className={photoFor("hero") ? "absolute inset-0 size-full" : "absolute inset-0 items-start pt-28"}
-          />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-[300px] bg-gradient-to-b from-black/0 to-black/80" />
-          <div className="absolute left-4 top-4">
-            <StatusPill variant="white" />
-          </div>
-          <div className="absolute inset-x-0 bottom-0 px-5 pb-6 text-white">
-            <h1 className="text-[42px] font-extrabold leading-none tracking-[-0.035em]">{site.name}</h1>
-            <p className="mt-2.5 text-[17px] font-medium leading-snug text-[#F2F2F2]">{t.tagline}</p>
-            <div className="mt-3.5 flex flex-wrap items-center gap-2 text-sm font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1">
-                <IconStar size={14} fill="#FFC53D" />
-                {site.rating} · {site.ratingCount} {t.reviews}
-              </span>
-              <span className="rounded-full bg-white/20 px-2.5 py-1">{site.priceRange}</span>
+        <div className="relative h-[260px] overflow-hidden rounded-3xl">
+          <HeroCarousel slides={heroSlides}>
+            <div className="absolute left-3 top-3">
+              <StatusPill variant="white" />
             </div>
-          </div>
+            <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white">
+              <h1 className="text-[32px] font-extrabold leading-none tracking-[-0.035em]">{site.name}</h1>
+              <p className="mt-1.5 text-[15px] font-medium leading-snug text-[#F2F2F2]">{t.tagline}</p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[13px] font-semibold">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-1">
+                  <IconStar size={13} fill="#FFC53D" />
+                  {site.rating} · {site.ratingCount} {t.reviews}
+                </span>
+                <span className="rounded-full bg-white/20 px-2.5 py-1">{site.priceRange}</span>
+              </div>
+            </div>
+          </HeroCarousel>
         </div>
       </section>
 
