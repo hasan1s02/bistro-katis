@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bistro Katis · Demo-Website
 
-## Getting Started
+Mobile-first Demo für **Bistro Katis**, Blissestraße 33, 10713 Berlin.
+Türkisches Streetfood und asiatische Küche: Speisekarte, Öffnungszeiten, Reservierung, Lieferung über Wolt.
 
-First, run the development server:
+> Demo-Entwurf. Fotos, Preise, Telefonnummer, Öffnungszeiten und Rechtstexte sind Platzhalter.
+
+## Seiten
+
+| Pfad | Inhalt |
+| --- | --- |
+| `/` | Startseite: Hero, „Jetzt geöffnet“, Wolt/Anrufen/Route/Reservieren, Beliebt, Kategorien, Über uns, Galerie, Anfahrt |
+| `/speisekarte/` | Speisekarte mit Suche, Kategorie-Chips (Scroll-Spy), Allergene, Gericht als Bottom Sheet |
+| `/ueber-uns/` | Geschichte, Fakten, Drinnen/Draußen, Google-Bewertungen |
+| `/kontakt/` | Karte, Öffnungszeiten (heute markiert), Reservierung per WhatsApp/Telefon, Wolt |
+| `/impressum/`, `/datenschutz/` | Muster mit Platzhaltern |
+
+Sprachen: Deutsch (Standard), English, Türkçe. Umschalten über das Menü oben rechts.
+
+## Entwickeln
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` erzeugt eine statische Seite in `out/`. Bei jedem Push auf `main` veröffentlicht GitHub Actions sie auf GitHub Pages.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Vor dem Livegang ersetzen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/site.ts`: Telefonnummer, WhatsApp, Öffnungszeiten
+- `src/data/menu.ts`: komplette Karte, Preise, Halal-/Allergen-Angaben
+- Fotos: Dateien nach `public/fotos/` legen und beim Gericht `photo: "name.jpg"` eintragen
+- Logo (`src/components/shell.tsx`), Inhaber-Geschichte und echte Google-Bewertungen (`src/lib/i18n.tsx`)
+- Impressum und Datenschutz (`src/app/impressum`, `src/app/datenschutz`) rechtlich prüfen lassen
+- `robots: { index: false }` in `src/app/layout.tsx` entfernen, damit Google die Seite findet
 
-## Learn More
+## Technik
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js (App Router, statischer Export), TypeScript, Tailwind CSS. Keine Cookies, kein Tracking, Schrift lokal eingebunden.
